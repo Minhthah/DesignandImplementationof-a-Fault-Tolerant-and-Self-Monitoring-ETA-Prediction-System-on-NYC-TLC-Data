@@ -1,0 +1,68 @@
+{
+  "overall_ml_test_score_min": 7,
+  "max_pillar_score": 7,
+  "total_criteria_passed": 28,
+  "total_criteria": 28,
+  "pillar_scores": {
+    "Data": 7,
+    "Model": 7,
+    "Infra": 7,
+    "Monitoring": 7
+  },
+  "pytest_results": {
+    "test_data_contract.py": {
+      "passed": true,
+      "detail": "============================== 4 passed in 3.57s =============================="
+    },
+    "test_pre_train.py": {
+      "passed": true,
+      "detail": "============================== 2 passed in 7.51s =============================="
+    },
+    "test_behavioral.py": {
+      "passed": true,
+      "detail": "======================== 2 passed, 1 warning in 11.04s ========================"
+    },
+    "test_chaos_serving.py": {
+      "passed": true,
+      "detail": "======================== 4 passed, 1 warning in 4.06s ========================="
+    }
+  },
+  "checks": {
+    "Data": {
+      "data_1_contract_yaml_exists": true,
+      "data_2_pandera_schema_defined": true,
+      "data_3_quarantine_isolation_implemented": true,
+      "data_4_polars_duckdb_no_pandas_ingest": true,
+      "data_5_zero_leakage_features_verified": true,
+      "data_6_data_contract_pytest_passes": true,
+      "data_7_target_bounds_explicit": true
+    },
+    "Model": {
+      "model_1_temporal_split_no_random": true,
+      "model_2_naive_baseline_defined": true,
+      "model_3_mlflow3_registry_tracking": true,
+      "model_4_champion_challenger_gate": true,
+      "model_5_pre_train_tests_pass": true,
+      "model_6_behavioral_directional_slice_pass": true,
+      "model_7_target_r2_gate_configured": true
+    },
+    "Infra": {
+      "infra_1_litserve_dynamic_batching": true,
+      "infra_2_four_layer_defense_ordered": true,
+      "infra_3_cpu_fallback_standalone": true,
+      "infra_4_chaos_serving_tests_pass": true,
+      "infra_5_ci_workflow_configured": true,
+      "infra_6_docker_compose_defined": true,
+      "infra_7_makefile_one_command_repro": true
+    },
+    "Monitoring": {
+      "mon_1_nannyml_dle_configured": true,
+      "mon_2_evidently_drift_report_configured": true,
+      "mon_3_delayed_label_simulation": true,
+      "mon_4_smart_alert_retrain_threshold": true,
+      "mon_5_reconciliation_plot_implemented": true,
+      "mon_6_nannyml_p_y_given_x_limitation_documented": true,
+      "mon_7_quarantine_rate_telemetry": true
+    }
+  }
+}

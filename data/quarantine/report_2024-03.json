@@ -1,0 +1,32 @@
+{
+  "year_month": "2024-03",
+  "generated_at_utc": "2026-12-02T15:04:11.412815+00:00",
+  "total_rows": 3582628,
+  "curated_rows": 3024383,
+  "quarantined_rows": 558245,
+  "quarantine_rate_pct": 15.582,
+  "rule_violation_counts": {
+    "fare_amount_null": 0,
+    "fare_amount_non_positive": 59756,
+    "fare_amount_above_max": 30,
+    "passenger_count_null": 426190,
+    "passenger_count_below_min": 40372,
+    "passenger_count_above_max": 3,
+    "trip_distance_null": 0,
+    "trip_distance_non_positive": 87168,
+    "trip_distance_above_max": 106,
+    "pickup_or_dropoff_null": 0,
+    "dropoff_not_after_pickup": 1128,
+    "trip_duration_below_min": 40659,
+    "trip_duration_above_max": 2172,
+    "pu_location_invalid": 0,
+    "do_location_invalid": 0
+  },
+  "missing_passenger_total": 466562,
+  "observed_dirty_extremes": {
+    "min_fare_amount": -800.0,
+    "max_fare_amount": 900.0,
+    "max_trip_distance": 176836.3,
+    "min_passenger_count": 0.0
+  }
+}

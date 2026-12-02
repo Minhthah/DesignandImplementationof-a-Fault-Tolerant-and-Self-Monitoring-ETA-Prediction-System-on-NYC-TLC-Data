@@ -1,0 +1,55 @@
+dataset:
+  name: nyc_tlc_yellow_taxi
+  url_template: "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{year_month}.parquet"
+  default_months:
+    - "2024-01"
+    - "2024-02"
+    - "2024-03"
+
+paths:
+  raw_dir: "data/raw"
+  quarantine_dir: "data/quarantine"
+  curated_dir: "data/curated"
+
+target:
+  column: "trip_duration_min"
+  min_minutes: 1.0
+  max_minutes: 180.0
+
+rules:
+  fare_amount:
+    min_exclusive: 0.0
+    max_inclusive: 500.0
+    nullable: false
+  passenger_count:
+    min_inclusive: 1
+    max_inclusive: 8
+    nullable: false
+  trip_distance:
+    min_exclusive: 0.0
+    max_inclusive: 150.0
+    nullable: false
+  dropoff_after_pickup:
+    enabled: true
+  pu_location_id:
+    min_inclusive: 1
+    max_inclusive: 265
+    nullable: false
+  do_location_id:
+    min_inclusive: 1
+    max_inclusive: 265
+    nullable: false
+
+leakage_columns:
+  - "tpep_dropoff_datetime"
+  - "fare_amount"
+  - "extra"
+  - "mta_tax"
+  - "tip_amount"
+  - "tolls_amount"
+  - "improvement_surcharge"
+  - "total_amount"
+  - "congestion_surcharge"
+  - "Airport_fee"
+  - "cbd_congestion_fee"
+  - "trip_duration_min"

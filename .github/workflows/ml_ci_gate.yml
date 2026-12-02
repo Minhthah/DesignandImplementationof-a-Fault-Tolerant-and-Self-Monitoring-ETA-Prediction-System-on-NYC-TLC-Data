@@ -1,0 +1,43 @@
+name: ML CI/CD Quality Gate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  ml-quality-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12 & install dependencies
+        run: |
+          uv python install 3.12
+          uv sync --python 3.12 --frozen || uv sync --python 3.12
+
+      - name: Lint with Ruff
+        run: uv run ruff check src tests
+
+      - name: Run Automated ML Tests (Data Contract, Pre-train, Behavioral, Chaos Serving)
+        run: uv run pytest -v
+
+      - name: Compute Google ML Test Score
+        run: uv run python -m src.monitoring.ml_test_scorer --strict
+
+      - name: Upload ML Test Score Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-test-score-report
+          path: reports/ml_test_score.json

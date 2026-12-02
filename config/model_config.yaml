@@ -1,0 +1,100 @@
+project:
+  name: "nyc-tlc-mlops-system"
+  random_state: 42
+
+mlflow:
+  experiment_name: "nyc-taxi-trip-duration"
+  registered_model_name: "nyc-taxi-eta-model"
+  champion_alias: "champion"
+  challenger_alias: "challenger"
+  default_tracking_uri: "sqlite:///mlflow.db"
+
+data_split:
+  train_month: "2024-01"
+  train_end_exclusive: "2024-01-25 00:00:00"
+  val_start_inclusive: "2024-01-25 00:00:00"
+  val_end_exclusive: "2024-02-01 00:00:00"
+
+features:
+  rolling_window_days: 7
+  min_route_trips_for_speed: 5
+  global_prior_speed_mph: 14.0
+  airport_location_ids:
+    - 132 # JFK International Airport
+    - 138 # LaGuardia Airport
+  categorical_columns:
+    - "PULocationID"
+    - "DOLocationID"
+    - "RatecodeID"
+    - "VendorID"
+  feature_columns:
+    - "trip_distance"
+    - "passenger_count"
+    - "pickup_hour"
+    - "pickup_dayofweek"
+    - "is_weekend"
+    - "is_rush_hour"
+    - "is_airport_trip"
+    - "pickup_minute_of_day"
+    - "PULocationID"
+    - "DOLocationID"
+    - "RatecodeID"
+    - "VendorID"
+    - "route_rolling_7d_speed_mph"
+    - "pu_hour_rolling_7d_speed_mph"
+    - "pu_rolling_7d_speed_mph"
+    - "do_rolling_7d_speed_mph"
+    - "route_trip_count_7d"
+    - "expected_duration_route_min"
+    - "expected_duration_pu_hour_min"
+
+baseline:
+  naive_speed_mph: 14.0
+
+lightgbm:
+  objective: "regression"
+  metric: "rmse"
+  boosting_type: "gbdt"
+  n_estimators: 600
+  learning_rate: 0.05
+  num_leaves: 127
+  max_depth: -1
+  min_child_samples: 50
+  subsample: 0.85
+  subsample_freq: 1
+  colsample_bytree: 0.85
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  n_jobs: -1
+  random_state: 42
+  verbose: -1
+
+evaluation_gate:
+  min_r2: 0.78
+  target_r2: 0.806
+  require_beat_naive: true
+  require_beat_champion_mae: true
+
+serving:
+  host: "0.0.0.0"
+  port: 8000
+  timeout_ms: 80
+  retry_attempts: 1
+  retry_delay_ms: 10
+  circuit_breaker_failure_threshold: 3
+  circuit_breaker_recovery_seconds: 30
+  fallback_default_speed_mph: 15.0
+  max_batch_size: 32
+  batch_timeout_sec: 0.01
+
+monitoring:
+  reference_month: "2024-01"
+  analysis_months:
+    - "2024-02"
+    - "2024-03"
+  hidden_label_days: 7
+  chunk_period: "D"
+  mae_degradation_alert_ratio: 0.20
+  sample_size_reference: 100000
+  sample_size_analysis: 100000
+  reports_dir: "reports"
